@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HealthCare Habit Tracker
+
+A modern health and wellness habit tracker built with Next.js, React, and TypeScript.
+
+Track your daily habits, monitor weekly performance, and stay consistent with a responsive dashboard that works across desktop, tablet, and mobile.
+
+## Live Demo & Download
+
+- Live Preview: https://hack-a-sprint.vercel.app
+
+- Download App: https://drive.google.com/file/d/1B2m29DdbpN8maMjKn28GnU_TNtE6T2tq/view?usp=sharing
+
+## Key Features
+
+- Daily dashboard with wellness score ring
+- Habit progress tracking with quick increment/decrement controls
+- 7-day streak and calendar-style progress view
+- Weekly analytics with chart-based trend insights
+- Personalized focus insights based on recent performance
+- Custom goal/target editing with auto-save
+- History view with expandable day-wise breakdown
+- Light and dark theme support
+- Smooth transitions and micro-interactions with Framer Motion
+- Celebration confetti when 100% daily score is reached
+- Fully responsive layout (desktop sidebar + mobile bottom nav)
+- Local-first data persistence using browser localStorage
+
+## Habits Included
+
+- Hydration
+- Sleep
+- Activity
+- Meals
+- Screen Break
+- Stress Relief
+
+## Tech Stack
+
+- Next.js `16.2.1`
+- React `19.2.4`
+- TypeScript
+- Tailwind CSS `v4` (project-ready)
+- Framer Motion
+- Recharts
+- Lucide React icons
+- canvas-confetti
+
+## Project Structure
+
+```text
+app/
+  layout.tsx
+  page.tsx
+  globals.css
+components/
+  HealthApp.tsx
+  TodayDashboard.tsx
+  WeeklyInsights.tsx
+  GoalsScreen.tsx
+  HistoryScreen.tsx
+  ...
+lib/
+  storage.ts
+  scoring.ts
+  insights.ts
+  ThemeContext.tsx
+  useBreakpoint.ts
+  ...
+public/
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Run development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+### 4. Start production server
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` - Start development server
+- `npm run build` - Build production bundle
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Deploy on Vercel
+## Data & Storage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This app stores user progress and targets in browser `localStorage`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No backend is required
+- Data is saved per browser/device
+- Recent history is retained (up to 30 days in storage logic)
+
+## Customization
+
+You can customize the tracked habits and defaults in:
+
+- `lib/storage.ts` (`HABIT_DEFINITIONS`)
+
+Update values like:
+
+- label and description
+- default target
+- step and max values
+- colors and glow styles
+
+## Deployment
+
+You can deploy this app on platforms like:
+
+- Vercel
+- Netlify
+- Any Node-compatible hosting
+
+After deployment, update the README links in the `Live Demo & Download` section.
+
+## Roadmap Ideas
+
+- Auth + cloud sync
+- Notifications/reminders
+- PWA install support
+- Export reports
+- More advanced insights and recommendations
+
+## License
+
+Add your preferred license here (for example: MIT).
